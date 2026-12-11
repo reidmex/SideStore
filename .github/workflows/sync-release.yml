@@ -1,0 +1,80 @@
+name: Sync Upstream Release
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-release:
+    runs-on: ubuntu-latest
+    env:
+      # 👇 以后同步其他项目，只需修改这里的 "用户名/仓库名"
+      UPSTREAM_REPO: "SideStore/SideStore"
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Checkout forked repository
+        uses: actions/checkout@v4
+
+      - name: Fetch and sync latest release
+        run: |
+          # 1. 获取上游仓库最新正式 Release 信息
+          RELEASE_JSON=$(gh api "repos/$UPSTREAM_REPO/releases/latest")
+          LATEST_TAG=$(echo "$RELEASE_JSON" | jq -r '.tag_name')
+
+          if [ -z "$LATEST_TAG" ] || [ "$LATEST_TAG" = "null" ]; then
+            echo "未找到上游仓库的正式 Release，退出执行。"
+            exit 0
+          fi
+
+          echo "上游最新版本为: $LATEST_TAG"
+
+          # 2. 检查当前 Fork 仓库是否已经存在该版本的 Release
+          if gh release view "$LATEST_TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "当前仓库已存在 Release $LATEST_TAG，无需重复同步。"
+            exit 0
+          fi
+
+          echo "开始同步新版本 $LATEST_TAG ..."
+
+          # 3. 通过 API 获取上游 Tag 对应的 Commit SHA，并在自己仓库创建同名 Tag（全程无 URL，稳定通用）
+          TAG_REF=$(gh api "repos/$UPSTREAM_REPO/git/ref/tags/$LATEST_TAG")
+          OBJ_TYPE=$(echo "$TAG_REF" | jq -r '.object.type')
+          OBJ_SHA=$(echo "$TAG_REF" | jq -r '.object.sha')
+
+          if [ "$OBJ_TYPE" = "tag" ]; then
+            COMMIT_SHA=$(gh api "repos/$UPSTREAM_REPO/git/tags/$OBJ_SHA" | jq -r '.object.sha')
+          else
+            COMMIT_SHA="$OBJ_SHA"
+          fi
+
+          gh api "repos/${{ github.repository }}/git/refs" \
+            -f ref="refs/tags/$LATEST_TAG" \
+            -f sha="$COMMIT_SHA" 2>/dev/null || echo "Tag $LATEST_TAG 已存在，跳过创建"
+
+          # 4. 提取 Release 标题和更新说明
+          RELEASE_TITLE=$(echo "$RELEASE_JSON" | jq -r '.name // .tag_name')
+          echo "$RELEASE_JSON" | jq -r '.body // ""' > release_notes.md
+
+          # 5. 下载上游 Release 的所有附件
+          mkdir -p release_assets
+          gh release download "$LATEST_TAG" --repo "$UPSTREAM_REPO" --dir release_assets || true
+
+          # 6. 在自己的 Fork 仓库中创建相同的 Release 并上传附件
+          if [ -z "$(ls -A release_assets)" ]; then
+            gh release create "$LATEST_TAG" \
+              --repo "${{ github.repository }}" \
+              --title "$RELEASE_TITLE" \
+              --notes-file release_notes.md
+          else
+            gh release create "$LATEST_TAG" release_assets/* \
+              --repo "${{ github.repository }}" \
+              --title "$RELEASE_TITLE" \
+              --notes-file release_notes.md
+          fi
+
+          echo "Release $LATEST_TAG 同步完成！"
