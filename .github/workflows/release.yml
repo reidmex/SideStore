@@ -80,6 +80,9 @@ jobs:
           mkdir -p build/logs
           NSUnbufferedIO=YES make -B build 2>&1 | tee build/logs/build.log | xcbeautify --renderer github-actions
           make fakesign 2>&1 | tee -a build/logs/build.log
+          # Drop the widget extension so it does not consume an extra App ID.
+          # Must run after fakesign, which expects the extension to exist.
+          rm -rf SideStore.xcarchive/Products/Applications/SideStore.app/PlugIns/AltWidgetExtension.appex
           make ipa 2>&1 | tee -a build/logs/build.log
           mv SideStore.ipa "SideStore-$VERSION.ipa"
           zip -r -q -9 "SideStore-$VERSION-dSYMs.zip" SideStore.xcarchive/dSYMs
