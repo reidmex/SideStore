@@ -941,20 +941,11 @@ private extension MyAppsViewController
     
     @IBAction func sideloadApp(_ sender: UIBarButtonItem)
     {
-        InstallAppDialog.presentSourceSelection(
-            from: self,
-            barButtonItem: sender,
-            onChooseFiles: { [weak self] in
-                #if !os(tvOS)
-                self?.presentDocumentPicker()
-                #else
-                self?.presentTVWebTransfer()
-                #endif
-            },
-            onConfirm: { [weak self] url in
-                self?.sideloadApp(at: url) { _ in }
-            }
-        )
+        #if !os(tvOS)
+        self.presentDocumentPicker()
+        #else
+        self.presentTVWebTransfer()
+        #endif
     }
     
     #if !os(tvOS)
