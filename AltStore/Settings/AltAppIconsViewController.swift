@@ -110,7 +110,7 @@ class AltAppIconsViewController: UICollectionViewController
             var configuration = UIListContentConfiguration.cell()
             configuration.text = section.localizedName
             configuration.textProperties.font = font
-            configuration.textProperties.color = .white.withAlphaComponent(0.8)
+            configuration.textProperties.color = .secondaryLabel
             headerView.contentConfiguration = configuration
             
             headerView.backgroundConfiguration = .clear()
@@ -166,7 +166,7 @@ private extension AltAppIconsViewController
 
             if isSelected
             {
-                cell.accessories = [.checkmark(options: .init(tintColor: .white))]
+                cell.accessories = [.checkmark(options: .init(tintColor: .altPrimary))]
             }
             else
             {
@@ -178,15 +178,15 @@ private extension AltAppIconsViewController
                 if let state = cell?.configurationState, state.isHighlighted 
                 {
                     // Highlighted, so use darker white for background.
-                    return .white.withAlphaComponent(0.4)
+                    return .label.withAlphaComponent(0.14)
                 }
                 
-                return .white.withAlphaComponent(0.25)
+                return .label.withAlphaComponent(0.06)
             }
             cell.backgroundConfiguration = backgroundConfiguration
                         
             // Ensure text is legible on green background.
-            cell.overrideUserInterfaceStyle = .dark
+            cell.overrideUserInterfaceStyle = .unspecified
         }
         
         return dataSource

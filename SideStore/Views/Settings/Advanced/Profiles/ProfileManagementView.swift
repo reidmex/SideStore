@@ -134,7 +134,7 @@ struct ProfileManagementView: View {
                                     } label: {
                                         Label("Edit", systemImage: "pencil")
                                     }
-                                    .tint(.purple)
+                                    .tint(Color(red: 107/255, green: 142/255, blue: 120/255))
                                 }
                             }
                             .swipeActions(edge: .leading, allowsFullSwipe: false) {

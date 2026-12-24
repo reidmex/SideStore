@@ -69,7 +69,7 @@ public class NewsItem: BaseEntity, Decodable
                 throw DecodingError.dataCorruptedError(forKey: .tintColor, in: container, debugDescription: "Hex code is invalid.")
             }
             
-            self.tintColor = tintColor
+            self.tintColor = tintColor.replacingPurple
         }
         
         self.imageURL = try container.decodeIfPresent(URL.self, forKey: .imageURL)

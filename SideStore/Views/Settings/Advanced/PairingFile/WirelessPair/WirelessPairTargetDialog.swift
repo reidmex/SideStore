@@ -43,9 +43,9 @@ struct WirelessPairTargetDialog: View {
                     } label: {
                         Image(systemName: "xmark")
                             .font(.system(size: 13, weight: .bold))
-                            .foregroundColor(.white)
+                            .foregroundColor(Color.primary)
                             .frame(width: 30, height: 30)
-                            .background(Color.white.opacity(0.18))
+                            .background(Color.primary.opacity(0.09))
                             .clipShape(Circle())
                     }
                 }
@@ -112,7 +112,7 @@ struct WirelessPairTargetDialog: View {
                 #if !os(tvOS)
                 .fill(Color(.tertiarySystemFill))
                 #else
-                .fill(Color.white.opacity(0.15))
+                .fill(Color.primary.opacity(0.07))
                 #endif
         )
     }
@@ -177,7 +177,7 @@ struct WirelessPairTargetDialog: View {
                     #if !os(tvOS)
                     .fill(isSelected ? Color.accentColor.opacity(0.16) : Color(.secondarySystemGroupedBackground))
                     #else
-                    .fill(isSelected ? Color.accentColor.opacity(0.16) : Color.white.opacity(0.1))
+                    .fill(isSelected ? Color.accentColor.opacity(0.16) : Color.secondary.opacity(0.8))
                     #endif
                     .overlay(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -308,7 +308,7 @@ struct WirelessPairTargetDialog: View {
                     #if !os(tvOS)
                     .fill(isSelected ? Color.accentColor.opacity(0.16) : Color(.secondarySystemGroupedBackground))
                     #else
-                    .fill(isSelected ? Color.accentColor.opacity(0.16) : Color.white.opacity(0.1))
+                    .fill(isSelected ? Color.accentColor.opacity(0.16) : Color.secondary.opacity(0.8))
                     #endif
                     .overlay(
                         RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -365,7 +365,7 @@ struct WirelessPairTargetDialog: View {
                     #if !os(tvOS)
                     .fill(isSelected ? Color.accentColor.opacity(0.16) : Color(.secondarySystemGroupedBackground))
                     #else
-                    .fill(isSelected ? Color.accentColor.opacity(0.16) : Color.white.opacity(0.1))
+                    .fill(isSelected ? Color.accentColor.opacity(0.16) : Color.secondary.opacity(0.8))
                     #endif
                     .overlay(
                         RoundedRectangle(cornerRadius: 16, style: .continuous)

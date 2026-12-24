@@ -63,7 +63,7 @@ struct WirelessPairView: View {
                         }
                     }
                     .font(.system(size: 36, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundColor(Color.primary)
                 }
                 .frame(height: 220)
                 .padding(.top, 20)
@@ -253,7 +253,7 @@ struct WirelessPairPinDialog: View {
                             #if !os(tvOS)
                             .background(RoundedRectangle(cornerRadius: 12).fill(Color(.secondarySystemBackground)))
                             #else
-                            .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(0.1)))
+                            .background(RoundedRectangle(cornerRadius: 12).fill(Color.primary.opacity(0.05)))
                             #endif
                             .shadow(color: Color.black.opacity(0.1), radius: 4, x: 0, y: 2)
                             .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.accentColor.opacity(0.4), lineWidth: 1.5))
@@ -323,7 +323,7 @@ struct ConnectionDetailsCard: View {
                     #if !os(tvOS)
                     .background(Color(.secondarySystemBackground))
                     #else
-                    .background(Color.white.opacity(0.1))
+                    .background(Color.primary.opacity(0.05))
                     #endif
                     .clipShape(
                         RoundedCorner(

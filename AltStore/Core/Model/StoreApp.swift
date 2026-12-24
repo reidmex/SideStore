@@ -321,7 +321,7 @@ public class StoreApp: BaseEntity, Decodable
                     throw DecodingError.dataCorruptedError(forKey: .tintColor, in: container, debugDescription: "Hex code is invalid.")
                 }
                 
-                self.tintColor = tintColor
+                self.tintColor = tintColor.replacingPurple
             }
             
             if let rawCategory = try container.decodeIfPresent(String.self, forKey: .category)

@@ -393,7 +393,7 @@ private struct SelectionActionBarView: View {
         #if !os(tvOS)
         .background(Color(UIColor.tertiarySystemBackground))
         #else
-        .background(Color.white.opacity(0.08))
+        .background(Color.primary.opacity(0.04))
         #endif
         .onAppear {
             updateState()
@@ -449,7 +449,7 @@ private struct BottomInformationBarView: View {
         #if !os(tvOS)
         .background(Color(UIColor.secondarySystemBackground))
         #else
-        .background(Color.white.opacity(0.1))
+        .background(Color.primary.opacity(0.05))
         #endif
         .onAppear {
             updateState()

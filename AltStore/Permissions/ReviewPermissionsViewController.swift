@@ -68,12 +68,12 @@ class ReviewPermissionsViewController: UICollectionViewController
         
         #if !os(tvOS)
         let buttonAppearance = UIBarButtonItemAppearance(style: .plain)
-        buttonAppearance.normal.titleTextAttributes = [.foregroundColor: UIColor.white]
+        buttonAppearance.normal.titleTextAttributes = [.foregroundColor: UIColor.label]
         
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
         appearance.backgroundColor = .settingsBackground
-        appearance.titleTextAttributes = [.foregroundColor: UIColor.white]
+        appearance.titleTextAttributes = [.foregroundColor: UIColor.label]
         appearance.buttonAppearance = buttonAppearance
         self.navigationItem.standardAppearance = appearance
         #endif
@@ -121,7 +121,7 @@ extension ReviewPermissionsViewController
             #if !os(tvOS)
             var configuration = UICollectionLayoutListConfiguration(appearance: .insetGrouped)
             configuration.showsSeparators = true
-            configuration.separatorConfiguration.color = UIColor.white.withAlphaComponent(0.2)
+            configuration.separatorConfiguration.color = UIColor.label.withAlphaComponent(0.2)
             configuration.separatorConfiguration.bottomSeparatorInsets.leading = 20
             #else
             var configuration = UICollectionLayoutListConfiguration(appearance: .grouped)
@@ -183,8 +183,8 @@ extension ReviewPermissionsViewController
             #else
             var configuration = UIListContentConfiguration.groupedHeader()
             #endif
-            configuration.textProperties.color = .white
-            configuration.secondaryTextProperties.color = .white.withAlphaComponent(0.8)
+            configuration.textProperties.color = .label
+            configuration.secondaryTextProperties.color = .secondaryLabel
             configuration.textToSecondaryTextVerticalPadding = 8
             
             switch Section(rawValue: indexPath.section)!
@@ -221,7 +221,7 @@ extension ReviewPermissionsViewController
             
             var config = cell.defaultContentConfiguration()
             config.text = NSLocalizedString("Approve", comment: "")
-            config.textProperties.color = .white
+            config.textProperties.color = .label
             config.textProperties.font = .preferredFont(forTextStyle: .headline)
             config.textProperties.alignment = .center
             config.directionalLayoutMargins.top = 15
@@ -234,7 +234,7 @@ extension ReviewPermissionsViewController
                 // Change text color when highlighted
                 if state.isHighlighted
                 {
-                    content.textProperties.color = .white.withAlphaComponent(0.5)
+                    content.textProperties.color = .label.withAlphaComponent(0.5)
                 }
                 
                 cell.contentConfiguration = content
@@ -287,9 +287,9 @@ extension ReviewPermissionsViewController
         config.directionalLayoutMargins.bottom = 20
         
         config.secondaryTextProperties.font = UIFont.preferredFont(forTextStyle: .subheadline)
-        config.secondaryTextProperties.color = .white.withAlphaComponent(0.8)
+        config.secondaryTextProperties.color = .secondaryLabel
         
-        config.imageProperties.tintColor = .white
+        config.imageProperties.tintColor = .label
         config.imageToTextPadding = 20
         config.directionalLayoutMargins.leading = 20
         
@@ -308,7 +308,7 @@ extension ReviewPermissionsViewController
         cell.contentConfiguration = config
         
         var backgroundConfiguration = UIBackgroundConfiguration.clear()
-        backgroundConfiguration.backgroundColor = .white.withAlphaComponent(0.25)
+        backgroundConfiguration.backgroundColor = .label.withAlphaComponent(0.06)
         #if !os(tvOS)
         backgroundConfiguration.visualEffect = UIVibrancyEffect(blurEffect: .init(style: .systemMaterial), style: .fill)
         #else
@@ -317,7 +317,7 @@ extension ReviewPermissionsViewController
         cell.backgroundConfiguration = backgroundConfiguration
         
         // Ensure text is legible on gradient background.
-        cell.overrideUserInterfaceStyle = .dark
+        cell.overrideUserInterfaceStyle = .unspecified
     }
 }
 

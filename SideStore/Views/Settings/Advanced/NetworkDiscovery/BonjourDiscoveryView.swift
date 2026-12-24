@@ -921,7 +921,7 @@ struct ServiceDetailView: View {
                             #if !os(tvOS)
                             .background(Capsule().fill(Color(.tertiarySystemFill)))
                             #else
-                            .background(Capsule().fill(Color.white.opacity(0.15)))
+                            .background(Capsule().fill(Color.primary.opacity(0.07)))
                             #endif
                     }
                     .padding(.top, 2)
@@ -1163,7 +1163,7 @@ private struct DetailRow: View {
                         #if !os(tvOS)
                         .background(Capsule().fill(Color(.tertiarySystemFill)))
                         #else
-                        .background(Capsule().fill(Color.white.opacity(0.15)))
+                        .background(Capsule().fill(Color.primary.opacity(0.07)))
                         #endif
                 }
             }

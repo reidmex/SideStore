@@ -70,7 +70,7 @@ public enum StoreCategory: String, CaseIterable
         {
         case .developer: UIColor.systemOrange
         case .entertainment: UIColor.systemRed
-        case .games: UIColor.systemPurple
+        case .games: (UIColor(named: "Primary") ?? .systemGreen)
         case .lifestyle: UIColor.systemGreen
         case .photoAndVideo: UIColor.systemPink
         case .social: UIColor.systemYellow

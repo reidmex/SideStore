@@ -199,8 +199,8 @@ private struct ProfileRow: View {
                         .fontWeight(.medium)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
-                        .background(isTeam ? Color.blue.opacity(0.12) : Color.purple.opacity(0.12))
-                        .foregroundColor(isTeam ? .blue : .purple)
+                        .background(isTeam ? Color.blue.opacity(0.12) : Color(red: 107/255, green: 142/255, blue: 120/255).opacity(0.12))
+                        .foregroundColor(isTeam ? .blue : Color(red: 107/255, green: 142/255, blue: 120/255))
                         .cornerRadius(6)
                 }
             }

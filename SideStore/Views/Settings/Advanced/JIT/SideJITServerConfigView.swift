@@ -323,7 +323,7 @@ struct SideJITServerConfigView: View {
                 #if !os(tvOS)
                 .background(Color(UIColor.secondarySystemGroupedBackground))
                 #else
-                .background(Color.white.opacity(0.1))
+                .background(Color.primary.opacity(0.05))
                 #endif
                 .cornerRadius(8)
                 .overlay(

@@ -20,7 +20,7 @@ public struct ThemePreset: Identifiable, Equatable {
     
     public static let presets: [ThemePreset] = [
         ThemePreset(id: "classic", name: "SideStore Teal", hex: "#19D3B5"),
-        ThemePreset(id: "neonViolet", name: "Neon Violet", hex: "#8B5CF6"),
+        ThemePreset(id: "morandiSage", name: "Morandi Sage", hex: "#6B8E78"),
         ThemePreset(id: "sunsetCrimson", name: "Sunset Crimson", hex: "#EF4444"),
         ThemePreset(id: "sapphireBlue", name: "Sapphire Blue", hex: "#3B82F6"),
         ThemePreset(id: "cyberpunkGold", name: "Cyberpunk Gold", hex: "#F59E0B"),
@@ -50,7 +50,7 @@ public final class ThemeManager: ObservableObject {
     private init() {
         if let hex = UserDefaults.standard.string(forKey: Self.userDefaultsKey),
            let color = UIColor(hex: hex) {
-            self.primaryColor = color
+            self.primaryColor = color.replacingPurple
         } else {
             self.primaryColor = .defaultAltPrimary
         }

@@ -22,6 +22,14 @@ final class SelectTeamViewController: UITableViewController
     }
     #endif
     
+    override func viewDidLoad()
+    {
+        super.viewDidLoad()
+        
+        // Sage background: keep cell and header text light.
+        self.overrideUserInterfaceStyle = .dark
+    }
+    
     override func numberOfSections(in tableView: UITableView) -> Int {
         return 1
     }

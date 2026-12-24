@@ -41,3 +41,18 @@ public extension UIColor
         self.init(red: CGFloat(r) / 255, green: CGFloat(g) / 255, blue: CGFloat(b) / 255, alpha: CGFloat(a) / 255)
     }
 }
+
+public extension UIColor
+{
+    /// Swaps any purple (e.g. tints delivered by sources) for Morandi sage.
+    var replacingPurple: UIColor {
+        var hue: CGFloat = 0
+        var saturation: CGFloat = 0
+        var brightness: CGFloat = 0
+        guard self.getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: nil),
+              (0.68...0.90).contains(hue), saturation > 0.25
+        else { return self }
+        
+        return UIColor(red: 107/255, green: 142/255, blue: 120/255, alpha: 1)
+    }
+}

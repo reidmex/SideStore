@@ -37,7 +37,7 @@ final class ErrorLogViewController: UITableViewController
     
     #if !os(tvOS)
     override var preferredStatusBarStyle: UIStatusBarStyle {
-        return .lightContent
+        return .default
     }
     #endif
     
@@ -49,7 +49,7 @@ final class ErrorLogViewController: UITableViewController
         self.dataSource.contentView = self.tableView
         self.tableView.prefetchDataSource = self.dataSource
         
-        self.exportLogButton?.activityIndicatorView.color = .white
+        self.exportLogButton?.activityIndicatorView.color = .label
         
         if #unavailable(iOS 15)
         {

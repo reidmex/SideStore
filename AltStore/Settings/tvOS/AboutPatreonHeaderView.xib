@@ -133,7 +133,7 @@ Following us on social media allows us to give quick updates and spread the word
     <resources>
         <image name="SideStore" width="512" height="512"/>
         <namedColor name="SettingsHighlighted">
-            <color red="0.38823529411764707" green="0.011764705882352941" blue="0.58823529411764708" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.4196078431" green="0.5568627451" blue="0.4705882353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

@@ -44,7 +44,7 @@ struct PrivateKeyTextInputView: View {
                     #if !os(tvOS)
                     .background(Color(.secondarySystemBackground))
                     #else
-                    .background(Color.white.opacity(0.1))
+                    .background(Color.primary.opacity(0.05))
                     #endif
                     .cornerRadius(8)
                     .padding(.horizontal)

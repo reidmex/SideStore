@@ -163,7 +163,7 @@ public class Source: BaseEntity, Decodable
                     throw DecodingError.dataCorruptedError(forKey: .tintColor, in: container, debugDescription: "Hex code is invalid.")
                 }
                 
-                self.tintColor = tintColor
+                self.tintColor = tintColor.replacingPurple
             }
             
             let userInfo = try container.decodeIfPresent([String: String].self, forKey: .userInfo)

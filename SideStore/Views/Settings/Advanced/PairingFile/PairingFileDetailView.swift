@@ -11,8 +11,8 @@ import MinimuxerCommon
 import CryptoKit
 
 private extension Color {
-    static let settingsRowBackground = Color.white.opacity(0.15)
-    static let settingsDivider = Color.white.opacity(0.15)
+    static let settingsRowBackground = Color.primary.opacity(0.06)
+    static let settingsDivider = Color.primary.opacity(0.12)
 }
 
 struct PairingFileDetailView: View {
@@ -133,7 +133,7 @@ struct PairingFileDetailView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("FILE INFORMATION")
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(Color.white.opacity(0.6))
+                .foregroundColor(Color.secondary)
                 .padding(.horizontal, 4)
 
             VStack(spacing: 0) {
@@ -165,13 +165,13 @@ struct PairingFileDetailView: View {
             HStack {
                 Text(isEditing ? "EDIT RAW XML" : "RAW XML CONTENT")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundColor(Color.white.opacity(0.6))
+                    .foregroundColor(Color.secondary)
                 Spacer()
                 let displayed = isEditing ? editedContent : rawContent
                 if !displayed.isEmpty {
                     Text("\(displayed.count) bytes")
                         .font(.system(size: 12))
-                        .foregroundColor(Color.white.opacity(0.4))
+                        .foregroundColor(Color.secondary)
                 }
             }
             .padding(.horizontal, 4)
@@ -179,7 +179,7 @@ struct PairingFileDetailView: View {
             if isEditing {
                 TextEditor(text: $editedContent)
                     .font(.system(size: 12, weight: .regular, design: .monospaced))
-                    .foregroundColor(.white)
+                    .foregroundColor(Color.primary)
                     .background(Color.black.opacity(0.3))
                     .cornerRadius(12)
                     .frame(minHeight: 380)
@@ -187,7 +187,7 @@ struct PairingFileDetailView: View {
                 ScrollView([.horizontal, .vertical]) {
                     Text(rawContent)
                         .font(.system(size: 12, weight: .regular, design: .monospaced))
-                        .foregroundColor(Color.white.opacity(0.9))
+                        .foregroundColor(Color.primary.opacity(0.9))
                         .padding(14)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -197,7 +197,7 @@ struct PairingFileDetailView: View {
             } else {
                 Text("No pairing file installed.")
                     .font(.system(size: 14))
-                    .foregroundColor(Color.white.opacity(0.5))
+                    .foregroundColor(Color.secondary)
                     .padding(16)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .background(Color.settingsRowBackground)
@@ -206,11 +206,11 @@ struct PairingFileDetailView: View {
         }
     }
 
-    private func metadataRow(label: String, value: String, valueColor: Color = .white) -> some View {
+    private func metadataRow(label: String, value: String, valueColor: Color = Color.primary) -> some View {
         HStack {
             Text(label)
                 .font(.system(size: 15))
-                .foregroundColor(Color.white.opacity(0.7))
+                .foregroundColor(Color.primary.opacity(0.7))
             Spacer()
             Text(value)
                 .font(.system(size: 15, weight: .medium))

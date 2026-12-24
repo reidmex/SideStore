@@ -296,17 +296,17 @@ struct BundleItemRow: View {
 
     private var iconColor: Color {
         if item.isDirectory { return .blue }
-        if isMachOItem { return .indigo }
+        if isMachOItem { return Color(red: 107/255, green: 142/255, blue: 120/255) }
         if isCodeResourcesItem { return .teal }
         if isMobileProvisionItem { return .yellow }
         switch item.url.pathExtension.lowercased() {
         case "png", "jpg", "jpeg", "gif", "webp", "tiff", "heic", "bmp", "ico": return .orange
         case "mp3", "wav", "aac", "m4a", "aiff", "caf": return .pink
-        case "mp4", "mov", "avi", "mkv", "m4v": return .purple
+        case "mp4", "mov", "avi", "mkv", "m4v": return Color(red: 107/255, green: 142/255, blue: 120/255)
         case "pdf": return .red
         case "plist", "xml", "json": return .green
         case "ipa": return .blue
-        case "appex": return .indigo
+        case "appex": return Color(red: 107/255, green: 142/255, blue: 120/255)
         case "mobileprovision": return .yellow
         case "dylib", "so", "a", "car": return .gray
         #if !os(tvOS)

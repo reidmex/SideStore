@@ -33,11 +33,19 @@ public extension UIColor
     static let altBackground = namedColor("Background")!
 
     static var settingsBackground: UIColor {
+        #if os(tvOS)
         return namedColor("SettingsBackground")!
+        #else
+        return altBackground
+        #endif
     }
 
     static var settingsHighlighted: UIColor {
+        #if os(tvOS)
         return namedColor("SettingsHighlighted")!
+        #else
+        return .secondarySystemFill
+        #endif
     }
 
     static let altInvertedPrimary = namedColor("SettingsHighlighted")!
