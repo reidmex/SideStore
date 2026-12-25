@@ -42,6 +42,14 @@ final class TabBarController: UITabBarController
         super.viewDidLoad()
         debugLog("[TabBarController] viewDidLoad()")
         
+        #if !os(tvOS)
+        // The News tab is replaced by the refresh history.
+        let recordNavigationController = self.viewControllers![Tab.news.rawValue] as! UINavigationController
+        recordNavigationController.viewControllers = [RecordViewController()]
+        recordNavigationController.tabBarItem.title = "Record"
+        recordNavigationController.tabBarItem.image = UIImage(systemName: "clock.arrow.circlepath")
+        #endif
+        
         let browseNavigationController = self.viewControllers![Tab.browse.rawValue] as! UINavigationController
         browseNavigationController.tabBarItem.image = UIImage(systemName: "bag")
         

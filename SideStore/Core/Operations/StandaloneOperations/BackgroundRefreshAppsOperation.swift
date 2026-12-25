@@ -238,6 +238,8 @@ final class BackgroundRefreshAppsOperation: BaseStandaloneOperation<OperationCon
     }
     
     private func saveRefreshAttempt(result: Result<[String: Result<InstalledApp, Error>], Error>, in context: NSManagedObjectContext) {
+        // Per-app results are recorded by AppManager.refresh(); only keep failures that happened before it ran.
+        guard case .failure = result else { return }
         _ = RefreshAttempt(identifier: self.refreshIdentifier, result: result, context: context)
         
         do { try context.save() }

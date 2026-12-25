@@ -563,12 +563,16 @@ final class AppManager: ObservableObject, @unchecked Sendable
             actualGroup = RefreshGroup(dbContext: context)
         }
         
+        let record = installedApps.isEmpty ? nil : RefreshRecorder.begin(installedApps)
+        
         actualGroup.activeTask = Task.detached {
             do {
                 try await self.pipelineRunner.perform(installedApps.map { .refresh($0) }, handler: pipelineHandler, group: actualGroup)
+                if let record { RefreshRecorder.finish(record, results: actualGroup.results) }
             } catch {
                 actualGroup.error = error
                 let results = Dictionary(uniqueKeysWithValues: installedApps.map { ($0.bundleIdentifier, Result<InstalledApp, Error>.failure(error)) })
+                if let record { RefreshRecorder.finish(record, results: results) }
                 actualGroup.completionHandler?(results)
             }
         }
