@@ -20,6 +20,10 @@ public extension UserDefaults
         get { self.object(forKey: #function) as? Date }
         set { self.set(newValue, forKey: #function) }
     }
+    @objc var hideSourcesAndBrowse: Bool {
+        get { self.bool(forKey: #function) }
+        set { self.set(newValue, forKey: #function) }
+    }
     @objc var hasCompletedOnboarding: Bool {
         get { self.bool(forKey: #function) }
         set { self.set(newValue, forKey: #function) }
@@ -519,6 +523,7 @@ public extension UserDefaults
             #keyPath(UserDefaults.activeAppLimitIncludesExtensions): activeAppLimitIncludesExtensions,
             
             // still used on ios 15+
+            #keyPath(UserDefaults.hideSourcesAndBrowse): true,
             #keyPath(UserDefaults.isAppLimitDisabled): false,
             #keyPath(UserDefaults.isCowExploitSupported): isMacDirtyCowSupported,
             #keyPath(UserDefaults._preferredAppSorting): preferredAppSorting.rawValue,

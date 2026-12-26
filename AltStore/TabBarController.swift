@@ -10,7 +10,10 @@
 
 extension TabBarController
 {
-    private enum Tab: Int, CaseIterable
+    static let tabVisibilityDidChangeNotification = Notification.Name("io.sidestore.TabVisibilityDidChange")
+    
+    // Raw values match the order of the view controllers in Main.storyboard, not the on-screen order.
+    fileprivate enum Tab: Int, CaseIterable
     {
         case news
         case sources
@@ -28,6 +31,9 @@ final class TabBarController: UITabBarController
     
     private var sourcesViewController: SourcesViewController!
     
+    // All tabs in storyboard order. Hidden tabs are retained here.
+    private var allTabViewControllers: [UIViewController] = []
+    
     required init?(coder aDecoder: NSCoder)
     {
         super.init(coder: aDecoder)
@@ -35,6 +41,7 @@ final class TabBarController: UITabBarController
         NotificationCenter.default.addObserver(self, selector: #selector(TabBarController.importApp(_:)), name: AppDelegate.importAppDeepLinkNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(TabBarController.presentSources(_:)), name: AppDelegate.addSourceDeepLinkNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(TabBarController.openErrorLog(_:)), name: ToastView.openErrorLogNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(TabBarController.updateTabVisibility(_:)), name: TabBarController.tabVisibilityDidChangeNotification, object: nil)
     }
     
     override func viewDidLoad() 
@@ -56,7 +63,9 @@ final class TabBarController: UITabBarController
         let sourcesNavigationController = self.viewControllers![Tab.sources.rawValue] as! UINavigationController
         self.sourcesViewController = sourcesNavigationController.viewControllers.first as? SourcesViewController
 
-        self.selectedIndex = Tab.myApps.rawValue
+        self.allTabViewControllers = self.viewControllers!
+        self.arrangeTabs()
+        self.selectTab(.myApps)
     }
     
     override func viewDidAppear(_ animated: Bool)
@@ -88,6 +97,9 @@ extension TabBarController
 {
     @objc func presentSources(_ sender: Any)
     {
+        // May be called before the view has loaded (e.g. launching from a deep link).
+        self.loadViewIfNeeded()
+        
         if let presentedViewController = self.presentedViewController
         {
             presentedViewController.dismiss(animated: true) {
@@ -102,19 +114,58 @@ extension TabBarController
             self.sourcesViewController?.deepLinkSourceURL = sourceURL
         }
         
-        self.selectedIndex = Tab.sources.rawValue
+        #if !os(tvOS)
+        // Adding or viewing sources was explicitly requested, so reveal the hidden tabs.
+        if UserDefaults.standard.hideSourcesAndBrowse
+        {
+            UserDefaults.standard.hideSourcesAndBrowse = false
+            self.arrangeTabs()
+        }
+        #endif
+        
+        self.selectTab(.sources)
     }
 }
 
 private extension TabBarController
 {
+    func arrangeTabs()
+    {
+        #if !os(tvOS)
+        var tabs: [Tab] = [.myApps, .sources, .browse, .news, .settings] // .news is shown as "Record"
+        if UserDefaults.standard.hideSourcesAndBrowse
+        {
+            tabs.removeAll { $0 == .sources || $0 == .browse }
+        }
+        
+        let selected = self.selectedViewController
+        self.setViewControllers(tabs.map { self.allTabViewControllers[$0.rawValue] }, animated: false)
+        
+        if let selected, self.viewControllers?.contains(selected) == true
+        {
+            self.selectedViewController = selected
+        }
+        #endif
+    }
+    
+    func selectTab(_ tab: Tab)
+    {
+        self.loadViewIfNeeded()
+        self.selectedViewController = self.allTabViewControllers[tab.rawValue]
+    }
+    
+    @objc func updateTabVisibility(_ notification: Notification)
+    {
+        self.arrangeTabs()
+    }
+    
     @objc func importApp(_ notification: Notification)
     {
-        self.selectedIndex = Tab.myApps.rawValue
+        self.selectTab(.myApps)
     }
 
     @objc func openErrorLog(_ notification: Notification)
     {
-        self.selectedIndex = Tab.settings.rawValue
+        self.selectTab(.settings)
     }
 }

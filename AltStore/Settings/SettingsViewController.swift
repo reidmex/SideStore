@@ -136,6 +136,7 @@ final class SettingsViewController: UITableViewController
     @IBOutlet private var accountEmailLabel: UILabel!
     @IBOutlet private var accountTypeLabel: UILabel!
     
+    @IBOutlet private var hideSourcesAndBrowseSwitch: UISwitch!
     @IBOutlet private var backgroundRefreshSwitch: UISwitch!
     @IBOutlet private var noIdleTimeoutSwitch: UISwitch!
     @IBOutlet private var disableAppLimitSwitch: UISwitch!
@@ -423,6 +424,9 @@ private extension SettingsViewController
             self.tableView.reloadData()
         }
         
+        // Display (not present in the tvOS storyboard)
+        self.hideSourcesAndBrowseSwitch?.isOn = UserDefaults.standard.hideSourcesAndBrowse
+        
         // AppRefreshRow
         self.backgroundRefreshSwitch.isOn = UserDefaults.standard.isBackgroundRefreshEnabled
         self.noIdleTimeoutSwitch.isOn = UserDefaults.standard.isIdleTimeoutDisableEnabled
@@ -539,7 +543,7 @@ private extension SettingsViewController
             }
             else
             {
-                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Personalize your SideStore experience by choosing an alternate app icon.", comment: "")
+                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Choose an alternate app icon, or hide the Sources and Browse tabs.", comment: "")
             }
             
             
@@ -756,6 +760,12 @@ private extension SettingsViewController
         betaTrackPopupButton.isEnabled = sender.isOn
         // update it in database
         UserDefaults.standard.isBetaUpdatesEnabled = sender.isOn
+    }
+    
+    @IBAction func toggleHideSourcesAndBrowse(_ sender: UISwitch)
+    {
+        UserDefaults.standard.hideSourcesAndBrowse = sender.isOn
+        NotificationCenter.default.post(name: TabBarController.tabVisibilityDidChangeNotification, object: nil)
     }
     
     @IBAction func toggleIsBackgroundRefreshEnabled(_ sender: UISwitch)
