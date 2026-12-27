@@ -57,7 +57,7 @@ final class TabBarController: UITabBarController
         // The News tab is replaced by the refresh history.
         let recordNavigationController = self.viewControllers![Tab.news.rawValue] as! UINavigationController
         recordNavigationController.viewControllers = [RecordViewController()]
-        recordNavigationController.tabBarItem.title = "Record"
+        recordNavigationController.tabBarItem.title = "Records"
         recordNavigationController.tabBarItem.image = UIImage(systemName: "clock.arrow.circlepath")
         #endif
         
