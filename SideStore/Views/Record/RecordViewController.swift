@@ -15,7 +15,7 @@ final class RecordViewController: UITableViewController
     init()
     {
         super.init(style: .insetGrouped)
-        self.navigationItem.title = "Refresh Records"
+        self.navigationItem.title = "Fresh Records"
     }
     
     required init?(coder: NSCoder)

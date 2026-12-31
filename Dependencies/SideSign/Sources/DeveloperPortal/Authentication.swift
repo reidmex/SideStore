@@ -188,7 +188,7 @@ public extension DeveloperPortal {
             throw ServerError.missingKey(key: "GsIdmsToken", jsonPayload: jsonStr)
         }
 
-        verboseLog("[SideSign] Parse complete. dsid: \(dsid), token: \(idmsToken)")
+        verboseLog("[SideSign] Parse complete.")
 
         // 2FA auth type
         let statusDictionary = completeResponseDictionary["Status"] as? [String: any Sendable]
@@ -322,13 +322,12 @@ public extension DeveloperPortal {
             "X-MMe-Client-Info": anisetteData.clientInfo,
             "Accept": "*/*",
             "User-Agent": h.grandSlam.userAgent,
-            "Connection": "close"
+            "Connection": "close",
+            // Experimental: being evaluated against -20970 / HTTP 503 sign-in failures.
+            "X-Apple-I-Client-Bundle-Id": "com.SideStore.SideStore",
+            "X-Apple-Client-App-Name": "SideStore"
         ]
         headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }
-
-        if let allHeaders = request.allHTTPHeaderFields {
-            verboseLog("[SideSign] sendAuthenticationRequest HTTP headers: \(prettyJSONString(from: sanitizeHeadersForLogging(allHeaders)))")
-        }
 
         let (data, response): (Data, URLResponse)
         do {
@@ -340,6 +339,17 @@ public extension DeveloperPortal {
 
         let httpResponse = response as? HTTPURLResponse
         let statusCode = httpResponse?.statusCode ?? 0
+
+        // A 503 is a service failure, not a credential error. If the body still carries
+        // an Apple "Status" dictionary, let the error code handling below report it.
+        if statusCode == 503 {
+            let body = parsePlistOrJSON(data)
+            let dictionary = (body?["Response"] as? [String: any Sendable]) ?? body
+            if dictionary?["Status"] == nil {
+                debugLog("[SideSign] Auth endpoint unavailable (HTTP 503)")
+                throw ServerError.underlyingError(code: statusCode, message: "Apple's sign-in service is unavailable (HTTP 503). This does not mean your Apple ID or password is wrong. Try again later or switch the Anisette server.")
+            }
+        }
 
         guard !data.isEmpty else {
             debugLog("[SideSign] Auth endpoint returned 0 bytes (HTTP \(statusCode))")
